@@ -1,0 +1,16 @@
+env:
+  browser: true
+  es2021: true
+
+extends:
+  - airbnb-base
+
+parserOptions:
+  ecmaVersion: 2021
+  sourceType: module
+
+rules:
+  # Разрешаем цикл for...of (airbnb запрещает)
+  no-restricted-syntax: off
+  # Разрешаем reassign параметров (нужно для draggedEl и т.п.)
+  no-param-reassign: off

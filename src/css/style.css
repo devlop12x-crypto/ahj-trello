@@ -1,0 +1,228 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  font-size: 14px;
+  background: #0079bf;
+  min-height: 100vh;
+  padding: 12px;
+  user-select: none;
+}
+
+/* ===== Board ===== */
+.board {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* ===== Column ===== */
+.column {
+  background: #ebecf0;
+  border-radius: 3px;
+  width: 272px;
+  min-width: 272px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 24px);
+}
+
+.column__header {
+  padding: 10px 8px 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #172b4d;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+.column__cards {
+  padding: 0 4px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 40px;
+}
+
+.column__footer {
+  padding: 4px 4px 8px;
+  flex-shrink: 0;
+}
+
+/* ===== Card ===== */
+.card {
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  cursor: grab;
+  position: relative;
+  word-break: break-word;
+  color: #172b4d;
+  line-height: 1.4;
+  transition: box-shadow 0.1s;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card:hover {
+  box-shadow: 0 2px 4px rgba(9, 30, 66, 0.35);
+}
+
+.card__delete {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  cursor: pointer;
+  color: #6b778c;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: bold;
+  border: none;
+  background: none;
+  padding: 0 2px;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.card__delete:hover {
+  color: #172b4d;
+  background: #ebecf0;
+}
+
+.card:hover .card__delete {
+  display: block;
+}
+
+/* Placeholder shown while dragging over a position */
+.card--placeholder {
+  background: rgba(9, 30, 66, 0.08);
+  border: 2px dashed #b3bac5;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* The card being dragged (ghost attached to cursor) */
+.card--dragging {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  cursor: grabbing !important;
+  box-shadow: 0 8px 24px rgba(9, 30, 66, 0.4);
+  transform: rotate(2deg);
+  opacity: 0.95;
+}
+
+/* ===== Add card button ===== */
+.add-card-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  border-radius: 3px;
+  color: #5e6c84;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+
+.add-card-btn:hover {
+  background: rgba(9, 30, 66, 0.08);
+  color: #172b4d;
+}
+
+.add-card-btn::before {
+  content: '+';
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ===== Add card form ===== */
+.add-card-form {
+  display: none;
+  padding: 0 4px 4px;
+}
+
+.add-card-form.is-open {
+  display: block;
+}
+
+.add-card-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+  font-family: inherit;
+  font-size: 14px;
+  color: #172b4d;
+  resize: none;
+  outline: none;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.add-card-form textarea:focus {
+  box-shadow: 0 0 0 2px #0079bf;
+}
+
+.add-card-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-add {
+  padding: 6px 12px;
+  background: #0079bf;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.btn-add:hover {
+  background: #026aa7;
+}
+
+.btn-cancel {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: #6b778c;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 3px;
+  transition: color 0.1s;
+}
+
+.btn-cancel:hover {
+  color: #172b4d;
+}
+
+/* ===== Глобальный grabbing-курсор во время DnD ===== */
+/* JS ставит style.cursor на body — этот класс перебивает курсоры всех дочерних элементов */
+body[style*="grabbing"],
+body[style*="grabbing"] * {
+  cursor: grabbing !important;
+}
