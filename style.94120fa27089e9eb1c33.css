@@ -45,7 +45,7 @@ body {
   padding: 0 4px;
   overflow-y: auto;
   flex: 1;
-  min-height: 4px;
+  min-height: 40px;
 }
 
 .column__footer {
@@ -218,5 +218,12 @@ body {
 
 .btn-cancel:hover {
   color: #172b4d;
+}
+
+/* ===== Глобальный grabbing-курсор во время DnD ===== */
+/* JS ставит style.cursor на body — этот класс перебивает курсоры всех дочерних элементов */
+body[style*="grabbing"],
+body[style*="grabbing"] * {
+  cursor: grabbing !important;
 }
 
